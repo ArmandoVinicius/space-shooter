@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://wps0hpecyxnr"]
+
+[ext_resource type="Script" uid="uid://hrpubt4qlx2a" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://c0pmpn3i4eeyr" path="res://scenes/bullet.tscn" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://5pu14w2yfi1" path="res://assets/spaceship.png" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://dklva25pg8diy" path="res://assets/mixkit-short-laser-gun-shot-1670.ogg" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://bdenvyroh81yy" path="res://assets/mixkit-arcade-space-shooter-dead-notification-272.ogg" id="5_qlg0r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+radius = 6.0827627
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "blink"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.05, 0.15, 0.25, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fjrip"]
+_data = {
+&"RESET": SubResource("Animation_qlg0r"),
+&"blink": SubResource("Animation_tuyoq")
+}
+
+[node name="Player" type="Area2D" unique_id=1383624417]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_g2els")
+bullet = ExtResource("2_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251815567]
+position = Vector2(-1, 0)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_dqkch")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2011462177]
+modulate = Color(0, 0, 0, 1)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("2_qhqgy")
+
+[node name="BulletStartingPoint" type="Marker2D" parent="." unique_id=1205228493]
+position = Vector2(35, 0)
+
+[node name="AudioShoot" type="AudioStreamPlayer2D" parent="." unique_id=167160202]
+stream = ExtResource("4_dqkch")
+
+[node name="AudioDeath" type="AudioStreamPlayer2D" parent="." unique_id=245379753]
+stream = ExtResource("5_qlg0r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=744388604]
+libraries/ = SubResource("AnimationLibrary_fjrip")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

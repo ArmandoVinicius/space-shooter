@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d2lw2807h3msx"]
+
+[ext_resource type="AudioStream" uid="uid://biq4gpf3gde7b" path="res://assets/mixkit-game-level-music-689.ogg" id="1_05ggv"]
+
+[node name="Music" type="AudioStreamPlayer2D" unique_id=1275600285]
+stream = ExtResource("1_05ggv")

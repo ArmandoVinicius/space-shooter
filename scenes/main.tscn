@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cx2pqbupj44x2"]
+
+[ext_resource type="Script" uid="uid://swb1b2mcsfx" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://wps0hpecyxnr" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://drx4sc2t1hcyu" path="res://scenes/big_rock.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://b4c2lf1kh4mul" path="res://scenes/small_rock.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bo3tsnsd5u65d" path="res://scenes/hud.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://d2lw2807h3msx" path="res://scenes/music.tscn" id="6_tefeu"]
+
+[sub_resource type="Curve2D" id="Curve2D_o5qli"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=1978248926]
+script = ExtResource("1_0wfyh")
+big_rock_scene = ExtResource("2_jyhfs")
+small_rock_scene = ExtResource("3_tbgi4")
+rock_min_speed = 50.0
+rock_max_speed = 150.0
+
+[node name="HUD" parent="." unique_id=1461491663 instance=ExtResource("5_tbgi4")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=769991935]
+offset_right = 480.0
+offset_bottom = 720.0
+color = Color(0.16, 0.16, 0.16, 0.77254903)
+
+[node name="RockTimer" type="Timer" parent="." unique_id=351320679]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1039675914]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1928227944]
+position = Vector2(240, 450)
+
+[node name="RockPath" type="Path2D" parent="." unique_id=1205480824]
+curve = SubResource("Curve2D_o5qli")
+
+[node name="RockSpawnLocation" type="PathFollow2D" parent="RockPath" unique_id=1909105117]
+
+[node name="Player" parent="." unique_id=1383624417 instance=ExtResource("1_o5qli")]
+
+[node name="Music" parent="." unique_id=1275600285 instance=ExtResource("6_tefeu")]
+autoplay = true
+parameters/looping = true
+
+[node name="PauseButton" type="Button" parent="." unique_id=321367402]
+process_mode = 2
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+text = "Resumir"
+
+[node name="PauseMessage" type="Label" parent="." unique_id=1802212298]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -192.0
+offset_right = 180.0
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Jogo pausado! Pressione o botão para resumir."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="timeout" from="RockTimer" to="." method="_on_rock_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="dead" from="Player" to="." method="game_over"]
+[connection signal="hit" from="Player" to="." method="on_player_hit"]
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

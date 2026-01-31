@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://drx4sc2t1hcyu"]
+
+[ext_resource type="Texture2D" uid="uid://bhatwueeqggdq" path="res://assets/big_rock.png" id="1_m6bll"]
+[ext_resource type="Script" uid="uid://cifxhslbjin8" path="res://scripts/big_rock.gd" id="1_wryjb"]
+[ext_resource type="PackedScene" uid="uid://b4c2lf1kh4mul" path="res://scenes/small_rock.tscn" id="2_uivb4"]
+[ext_resource type="Texture2D" uid="uid://bj03m64pkggbn" path="res://assets/spritesheet.png" id="3_oppl4"]
+[ext_resource type="AudioStream" uid="uid://ituqm4fpr8ef" path="res://assets/footstep_carpet_001.ogg" id="4_rs8ae"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_872ht"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs8ae"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uivb4"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxw7d"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rjjw"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk2tc"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5h0b8"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emxlx"]
+atlas = ExtResource("3_oppl4")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wryjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs8ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uivb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxw7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rjjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk2tc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5h0b8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emxlx")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_oppl4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HealthBar:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_rs8ae"]
+resource_name = "destroyed"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.5, false],
+"method": &"play"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HealthBar:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uivb4"]
+_data = {
+&"RESET": SubResource("Animation_oppl4"),
+&"destroyed": SubResource("Animation_rs8ae")
+}
+
+[node name="Big Asteroid" type="RigidBody2D" unique_id=1281427263 groups=["rock"]]
+collision_layer = 3
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_wryjb")
+small_rock = ExtResource("2_uivb4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1984594960]
+scale = Vector2(4, 4)
+texture = ExtResource("1_m6bll")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1917356528]
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_872ht")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1264617633]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=553952502]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_wryjb")
+animation = &"explosion"
+frame = 6
+frame_progress = 1.0
+speed_scale = 1.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=126460397]
+libraries/ = SubResource("AnimationLibrary_uivb4")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=440725448]
+stream = ExtResource("4_rs8ae")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1317471005]
+modulate = Color(1, 0, 0, 1)
+offset_left = -40.0
+offset_top = -41.0
+offset_right = -36.0
+offset_bottom = 39.0
+rotation = -1.5707964
+step = 1.0
+value = 100.0
+fill_mode = 2
+show_percentage = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
